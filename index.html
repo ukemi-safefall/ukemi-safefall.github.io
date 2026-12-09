@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Ukemi-SafeFall: An Ukemi-inspired Injury-Aware Falling and Recovery framework for humanoid robots.">
+  <meta name="keywords"
+    content="Ukemi-SafeFall, SafeFall, Humanoid, Ukemi, Score-Matching Motion Prior, Robotics, Injury-aware falling">
+  <meta property="og:title" content="Ukemi-SafeFall: An Ukemi-inspired Injury-Aware Falling and Recovery">
+  <meta property="og:description"
+    content="When a humanoid cannot avoid a fall, Ukemi-SafeFall reduces impact loading and recovers to standing—inspired by martial-arts ukemi.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/framework.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ukemi-SafeFall">
+  <meta name="twitter:description"
+    content="Ukemi-inspired injury-aware falling and recovery for humanoid robots.">
+  <meta name="twitter:image" content="images/framework.png">
+  <title>Ukemi-SafeFall: An Ukemi-inspired Injury-Aware Falling and Recovery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/index.css?v=20261010logos14">
+  <script defer src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <nav class="safebar" aria-label="Main">
+    <div class="safebar-inner">
+      <a href="#top" class="wordmark">Ukemi-SafeFall</a>
+      <div class="safebar-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap-wide">
+      <div class="hero-eyebrow">IEEE-RAS Humanoids 2026 &middot; Accepted</div>
+      <h1 class="title">Ukemi-SafeFall: An Ukemi-inspired Injury-Aware <span class="accent">Falling and
+          Recovery</span></h1>
+      <p class="authors"><a href="https://github.com/ImmortalA" target="_blank" rel="noopener">Tran Duc Anh</a><sup>1,*</sup>,
+        <a href="https://quanganh2201.github.io/" target="_blank" rel="noopener">Quang-Anh Vu</a><sup>1,*</sup>,
+        Hieu T. Nguyen<sup>1</sup>,
+        Loc Pham<sup>1</sup>,
+        Le-Chuong Nguyen<sup>1</sup>,
+        Quang Huy Dao<sup>1</sup>,
+        Dao Hoang Vu<sup>1</sup>,
+        <a href="https://scholar.google.com/citations?user=hZGzoFwAAAAJ&amp;hl=vi&amp;oi=ao" target="_blank" rel="noopener">Truong Nguyen</a><sup>2</sup>,
+        <a href="https://scholar.google.com/citations?user=eF7sD5IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Chuong Nguyen</a><sup>1,&dagger;</sup>,
+        <a href="https://scholar.google.com/citations?user=tgy0skAAAAAJ&amp;hl=vi&amp;oi=sra" target="_blank" rel="noopener">Tuyen P. Le</a><sup>1,&dagger;</sup>,
+        <a href="https://scholar.google.com/citations?user=s5_69i0AAAAJ&amp;hl=vi&amp;oi=ao" target="_blank" rel="noopener">Quan Nguyen</a><sup>3,&ddagger;</sup></p>
+      <p class="affiliations">
+        <span class="affil"><img src="./images/logos/vinmotion.png" alt="VinMotion" onerror="this.style.display='none'"><sup>1</sup></span>
+        <span class="affil"><img src="./images/logos/vinuni.png" alt="VinUniversity" onerror="this.style.display='none'"><sup>2</sup></span>
+        <span class="affil"><img src="./images/logos/usc.png" alt="USC" onerror="this.style.display='none'"><sup>3</sup></span>
+      </p>
+      <p class="authors-note"><sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Equal advising &nbsp;&middot;&nbsp; <sup>&ddagger;</sup>Correspondence</p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="https://arxiv.org/abs/2612.08058" target="_blank" rel="noopener">arXiv</a>
+      </div>
+      <p class="subtitle">When a humanoid robot can no longer keep its balance, the fall itself becomes the problem. Inspired by martial-arts breakfalls (<em>ukemi</em>), Ukemi-SafeFall teaches the robot to roll through the impact and then stand back up.</p>
+
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="num"><span class="good" data-count-to="32">32</span><span class="unit">%</span></div>
+          <div class="lbl">Lower Normalized Peak Contact Force</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num"><span class="good" data-count-to="78">78</span><span class="unit">%</span></div>
+          <div class="lbl">Lower Cumulative Peak Contact Force</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num"><span class="good" data-count-to="70">70</span><span class="unit">%</span></div>
+          <div class="lbl">Fewer Unsafe-Contact Events</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num"><span class="good" data-count-to="1.04">1.04</span><span class="unit">±0.27&nbsp;s</span></div>
+          <div class="lbl">Mean Time-to-Stand</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num"><span class="good" data-count-to="98">98</span><span class="unit">%</span></div>
+          <div class="lbl">Recovery Success Rate</div>
+        </div>
+      </div>
+      <p class="stats-note">Simulation, fallen-state protocol (<em>N</em>&nbsp;=&nbsp;50). The first three are reductions vs. Passive Fall.</p>
+    </div>
+  </header>
+
+  <section id="abstract">
+    <div class="wrap-wide">
+      <div class="split">
+        <div class="split-text">
+          <div class="sec-eyebrow reveal">Abstract</div>
+          <h2 class="sec-title reveal">Injury-aware falling and recovery</h2>
+          <p class="sec-intro reveal">Humanoid robots fall when balance recovery fails, and most controllers treat that as the end of the task. We handle it instead: Ukemi-SafeFall learns to reduce the mechanical damage of an unavoidable fall while keeping the robot able to stand up afterward. In simulation it cuts normalized peak contact force by <b>32%</b>, cumulative peak contact force by <b>78%</b> and unsafe-contact events by <b>70%</b> compared with passive falling, and it transfers to a physical humanoid across a range of falling scenarios.</p>
+        </div>
+        <figure class="figure reveal">
+        <img src="./images/fig01_humanoid_ukemi.jpg" loading="lazy"
+          alt="Five frames of the humanoid performing an ukemi-inspired fall, roll and recovery to standing."
+          data-lightbox>
+        <figcaption><b>Ukemi-inspired falling.</b> The humanoid falls, rolls through the impact, and recovers to standing.</figcaption>
+      </figure>
+      </div>
+
+      <div class="card-grid stack-gap">
+        <div class="info-card reveal" style="--accent: var(--blue)">
+          <div class="card-tag">Condition-gated</div>
+          <h3>Roll and recover</h3>
+          <p>Rolling and recovery rewards switch on automatically from torso tilt and head height, so no separate phase estimator is needed.</p>
+        </div>
+        <div class="info-card reveal" style="--accent: var(--blue-deep)">
+          <div class="card-tag">Impact mitigation</div>
+          <h3>Shape contact forces</h3>
+          <p>Training penalizes heavy loading on the trunk and arms, which lowers peak contact force and the number of unsafe contacts.</p>
+        </div>
+        <div class="info-card reveal" style="--accent: var(--teal)">
+          <div class="card-tag">Motion prior</div>
+          <h3>Stay natural</h3>
+          <p>A frozen Score-Matching Motion Prior scales the reward, keeping the learned motion close to natural human behavior.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap-wide">
+      <div class="sec-eyebrow reveal">Method</div>
+      <h2 class="sec-title reveal">Condition-gated rewards with a motion prior</h2>
+      <p class="sec-intro reveal">We train a policy with Proximal Policy Optimization. Its reward multiplies condition-gated task rewards (safe rolling, impact mitigation, standing up) by a reward from a diffusion-based Score-Matching Motion Prior. The same prior also generates diverse fallen starting poses for training.</p>
+
+      <figure class="figure reveal">
+        <img src="./images/framework.png?v=20260729fig02" loading="lazy"
+          alt="Overview of Ukemi-SafeFall: inputs, frozen Score-Matching Motion Prior, condition-gated policy rewards, and evaluation metrics."
+          data-lightbox>
+        <figcaption><b>Overview of Ukemi-SafeFall.</b> Inputs and disturbances feed a policy trained with gated task rewards and the frozen motion prior, then evaluated on injury-risk and recovery metrics.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap-wide">
+      <div class="sec-eyebrow reveal">Results</div>
+      <h2 class="sec-title reveal">Comparison with baselines and ablations</h2>
+      <p class="sec-intro reveal">All methods are evaluated on the same fallen-state protocol. We compare against Passive Fall, remove one component at a time in three ablations, and include a re-implemented SafeFall baseline as a reference.</p>
+
+      <div class="table-scroll reveal">
+        <p class="table-caption"><b>Table.</b> Ablation and comparison methods.</p>
+        <table class="cmp" aria-label="Ablation and comparison methods">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Ukemi task reward</th>
+              <th>Impact-mitigation</th>
+              <th>Score-Matching Motion Prior reward</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Passive Fall</td>
+              <td class="cmp-no">&times;</td>
+              <td class="cmp-no">&times;</td>
+              <td class="cmp-no">&times;</td>
+            </tr>
+            <tr>
+              <td>Ukemi-SafeFall: Recovery Only</td>
+              <td class="cmp-no">&times;</td>
+              <td class="cmp-no">&times;</td>
+              <td class="cmp-yes">&check;</td>
+            </tr>
+            <tr>
+              <td>Ukemi-SafeFall without Condition Gating</td>
+              <td>Always active</td>
+              <td class="cmp-yes">&check;</td>
+              <td class="cmp-yes">&check;</td>
+            </tr>
+            <tr>
+              <td>Ukemi-SafeFall without Score-Matching Motion Prior Reward Gating</td>
+              <td class="cmp-yes">&check;</td>
+              <td class="cmp-yes">&check;</td>
+              <td class="cmp-no">&times;</td>
+            </tr>
+            <tr>
+              <td>SafeFall Triangle Proximal Policy Optimization (*)</td>
+              <td class="cmp-no">&times;</td>
+              <td class="cmp-yes">&check;</td>
+              <td class="cmp-no">&times;</td>
+            </tr>
+            <tr class="ours">
+              <td>Ukemi-SafeFall (Ours)</td>
+              <td class="cmp-yes">&check;</td>
+              <td class="cmp-yes">&check;</td>
+              <td class="cmp-yes">&check;</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">(*) Evaluated and reported as a cross-protocol reference</p>
+      </div>
+
+      <div class="video-grid cols-3 cmp-grid reveal">
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/passive_sim.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>Passive Fall</h4>
+            <p>The controller outputs zero action, showing what an uncontrolled fall looks like.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/smp_default_getup.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>Ukemi-SafeFall: Recovery Only</h4>
+            <p>Trained only to get up, without rolling or impact-mitigation rewards.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/smp_getup_mini_no_phase.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>Ukemi-SafeFall without Condition Gating</h4>
+            <p>The ukemi rewards stay active for the whole episode instead of only when needed.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/smp_getup_mini_no_gate.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>Ukemi-SafeFall without Score-Matching Motion Prior Reward Gating</h4>
+            <p>Keeps the gated task rewards but removes the motion-prior reward gate.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/baseline_triangle_ppo_rollout.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>SafeFall Triangle Proximal Policy Optimization (*)</h4>
+            <p>A protective-fall baseline with no recovery objective. It uses a different training protocol, so it is a reference only.</p>
+          </div>
+        </div>
+
+        <div class="video-card ours-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/sim_push_roll_side_profile.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>Ukemi-SafeFall (Ours)</h4>
+            <p>The full method: gated ukemi rewards, contact-force shaping and the motion-prior gate.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sec-title reveal" style="margin-top:96px">Sim-to-sim and hardware validation</h2>
+      <p class="sec-intro reveal">We test falls that arise from walking, running, stair descent and platform jumps, first in a separate MuJoCo environment and then on a physical humanoid.</p>
+
+      <h3 class="sec-subtitle reveal">Simulation (sim-to-sim)</h3>
+      <div class="video-grid cols-2 cmp-grid reveal">
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/roll_sim_walk_ostacle_force.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>(a) Walking at 0.75&nbsp;m/s over obstacles</h4>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/roll_sim_run_ostacle_force.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>(b) Running at 1&nbsp;m/s over obstacles</h4>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/roll_from_stair_sim_force.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>(c) Descending stairs at 0.75&nbsp;m/s</h4>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./videos/roll_from_platform_sim_force.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>(d) Jumping from a 0.6&nbsp;m-high platform</h4>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec-subtitle reveal">Hardware</h3>
+      <p class="sec-intro reveal">Qualitative demonstrations on our in-house humanoid with 23 actuated degrees of freedom. They show that the behavior transfers to hardware; the quantitative metrics come from simulation.</p>
+
+      <div class="video-grid cols-2 cmp-grid reveal">
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" muted playsinline controls preload="none">
+              <source src="./videos/hardware_roll_demo_03.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>(a) Pushing from standing</h4>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" muted playsinline controls preload="none">
+              <source src="./videos/hardware_roll_demo_02.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>(b) Kicking while walking</h4>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" muted playsinline controls preload="none">
+              <source src="./videos/hardware_roll_demo_01.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>(c) Walking over a 0.08&nbsp;m strip obstacle</h4>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-slot aspect-landscape">
+            <video class="paper-video" muted playsinline controls preload="none">
+              <source src="./videos/roll_from_platform_real.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-card-body">
+            <h4>(d) Jumping from a 0.6&nbsp;m platform</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="citation">
+    <div class="wrap">
+      <div class="sec-eyebrow reveal">Citation</div>
+      <h2 class="sec-title reveal">Citation</h2>
+      <div class="bibtex-box reveal">
+        <button class="copy-btn" id="copy-bib" type="button">Copy</button>
+        <pre id="bib-text">@inproceedings{tran2026ukemisafefall,
+  title     = {Ukemi-SafeFall: An Ukemi-inspired Injury-Aware Falling and Recovery},
+  author    = {Tran, Duc Anh and Vu, Quang-Anh and Nguyen, Hieu T. and Pham, Loc and Nguyen, Le-Chuong and Dao, Quang Huy and Vu, Dao Hoang and Nguyen, Truong and Nguyen, Chuong and Le, Tuyen P. and Nguyen, Quan},
+  booktitle = {2026 IEEE-RAS 25th International Conference on Humanoid Robots (Humanoids)},
+  year      = {2026},
+  note      = {Tran Duc Anh and Quang-Anh Vu contributed equally.}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap-wide foot-inner">
+      <div class="foot-word">Ukemi-SafeFall</div>
+      <div>Accepted to IEEE-RAS Humanoids 2026.</div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+</body>
+
+</html>
